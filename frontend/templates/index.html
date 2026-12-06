@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriCart — Plan nutritious Indian groceries within your budget</title>
+  <meta name="description" content="Search local staples by prefix, filter prices in real time, rotate balanced meals across seven days, and undo cart changes in one click." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <a href="#workspace" class="skip-link">Skip to content</a>
+
+  <!-- FLOATING TRANSLUCENT NAVIGATION BAR -->
+  <header class="nav-wrap">
+    <nav class="floating-nav" aria-label="Primary">
+      <a href="#top" class="brand-link">
+        <svg class="leaf-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.92,116.2,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22-36.37,74.8-56.25,143.16-54.12C211.79,116.53,191.91,169.36,153.75,189.5Z" />
+        </svg>
+        <span class="title-3">NutriCart</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#workspace" class="title-4 nav-link">Workspace</a>
+        <a href="#benefits" class="title-4 nav-link">Benefits</a>
+        <a href="#how" class="title-4 nav-link">How it works</a>
+        <a href="#faq" class="title-4 nav-link">FAQ</a>
+      </div>
+
+      <a href="#workspace" class="btn-primary button-sm nav-cta">Plan your cart</a>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+    </nav>
+
+    <div id="mobile-menu-panel" class="mobile-panel" hidden>
+      <div class="mobile-links">
+        <a href="#workspace" class="heading-4 mobile-link">Workspace</a>
+        <a href="#benefits" class="heading-4 mobile-link">Benefits</a>
+        <a href="#how" class="heading-4 mobile-link">How it works</a>
+        <a href="#faq" class="heading-4 mobile-link">FAQ</a>
+      </div>
+      <a href="#workspace" class="btn-primary button-md mobile-cta">Plan your cart</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION WITH 3D PRODUCE SHOWCASE -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="sdg-row caption-3">
+            <span class="text-green">UN SDG 3 Good Health</span>
+            <span class="sep">&middot;</span>
+            <span class="text-amber">UN SDG 12 Responsible Consumption</span>
+          </div>
+          <h1 class="heading-1 hero-title">
+            Plan nutritious Indian groceries<br />within your weekly budget.
+          </h1>
+          <p class="body-3 hero-sub">
+            Search fresh fruits, vegetables, and protein staples by prefix, filter prices in real time, rotate balanced meals across seven days, and undo cart changes in one click.
+          </p>
+          <div class="hero-actions">
+            <a href="#workspace" class="btn-primary button-md">Open live planner</a>
+            <span class="caption-2 text-muted">20 staples &middot; 7 balanced meals</span>
+          </div>
+        </div>
+
+        <div class="hero-visual-frame">
+          <div class="visual-box aspect-4-3 bg-neutral">
+            <img
+              src="{{ url_for('static', filename='images/hero_nutrition_3d.jpg') }}"
+              alt="3D studio render of fresh papaya, spinach leaves, paneer cubes, and almonds"
+              class="visual-img"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE PRODUCT WORKSPACE -->
+    <section id="workspace" class="section-container workspace-section">
+      <div class="workspace-frame">
+        <div class="workspace-topbar">
+          <div>
+            <h2 class="heading-5">Interactive planner workspace</h2>
+            <p class="caption-2 text-muted">
+              Color coded nutrition metrics across Trie, BST, Circular Queue, and Stack
+            </p>
+          </div>
+          <div class="macro-pills mono" aria-label="Live cart summary">
+            <div class="macro-chip chip-amber">
+              Energy <strong id="header-calories">0 kcal</strong>
+            </div>
+            <div class="macro-chip chip-green">
+              Protein <strong id="header-protein">0.0g</strong>
+            </div>
+            <div class="macro-chip chip-neutral">
+              Total <strong id="header-cost">&#8377;0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Trie Search -->
+          <div class="module-card card-mint">
+            <div class="module-head">
+              <h3 class="title-3">Grocery search</h3>
+              <span class="caption-4 text-green">Trie prefix tree</span>
+            </div>
+
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" />
+              </svg>
+              <input
+                id="trie-input"
+                type="text"
+                class="search-input input-mint"
+                placeholder='Type prefix e.g. "pa" for Paneer'
+                aria-label="Search groceries by prefix"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="scroll-box">
+              <ul id="trie-results" class="item-list"></ul>
+            </div>
+          </div>
+
+          <!-- BST Budget Optimizer -->
+          <div class="module-card card-amber">
+            <div class="module-head">
+              <h3 class="title-3">Budget optimizer</h3>
+              <span id="budget-value" class="title-4 mono text-amber">Under &#8377;120</span>
+            </div>
+
+            <div class="slider-wrap slider-amber">
+              <input
+                id="budget-slider"
+                type="range"
+                min="20"
+                max="500"
+                step="5"
+                value="120"
+                class="slider accent-amber"
+                aria-label="Maximum item budget in rupees"
+              />
+            </div>
+
+            <div class="scroll-box">
+              <ul id="bst-results" class="item-list"></ul>
+            </div>
+          </div>
+
+          <!-- Circular Queue Weekly Meals -->
+          <div class="module-card card-rose">
+            <div class="module-head">
+              <div>
+                <h3 class="title-3">Weekly meal rotation</h3>
+                <p class="caption-5 text-rose">Seven day circular queue</p>
+              </div>
+              <button type="button" id="rotate-day-btn" class="btn-rose button-sm">
+                Rotate day
+              </button>
+            </div>
+
+            <ol id="meal-list" class="meal-box"></ol>
+          </div>
+
+          <!-- LIFO Cart Stack -->
+          <div class="module-card card-sky">
+            <div class="module-head">
+              <div>
+                <h3 class="title-3">Shopping cart stack</h3>
+                <p class="caption-5 text-sky">Last in, first out undo</p>
+              </div>
+              <button type="button" id="undo-cart-btn" class="btn-sky button-sm" disabled>
+                Undo last
+              </button>
+            </div>
+
+            <div id="cart-stack-list" class="scroll-box stack-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MANDATORY WORD BY WORD TAGLINE REVEAL -->
+    <section class="tagline-section" aria-label="Core benefit statement">
+      <div id="tagline-container" class="tagline-inner">
+        <p class="heading-3">
+          <span class="tagline-line" id="tagline-line-1">Better daily nutrition starts with</span>
+          <span class="tagline-line" id="tagline-line-2">what enters your kitchen basket.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS SECTION WITH 3D VISUALS -->
+    <section id="benefits" class="section-container reveal-section">
+      <div class="section-head">
+        <h2 class="heading-3">Visual nutrition for everyday kitchens</h2>
+        <p class="body-3 text-muted">
+          Every module pairs fast grocery lookup with balanced fruits, grains, and protein goals.
+        </p>
+      </div>
+
+      <div class="three-col">
+        <article class="feature-card">
+          <div class="visual-box aspect-1-1 bg-mint">
+            <img
+              src="{{ url_for('static', filename='images/fruit_produce_3d.jpg') }}"
+              alt="3D render of banana, ruby pomegranate, and spinach leaf"
+              class="visual-img"
+            />
+          </div>
+          <div class="feature-body">
+            <span class="caption-3 mono text-green">01</span>
+            <h3 class="heading-6">Instant produce lookup</h3>
+            <p class="body-6 text-muted">
+              <strong>Sub millisecond prefix filtering</strong> locates fresh fruits, greens, and staples by supermarket aisle.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="visual-box aspect-1-1 bg-amber">
+            <img
+              src="{{ url_for('static', filename='images/protein_grains_3d.jpg') }}"
+              alt="3D render of moong dal lentils, chickpeas, and almonds"
+              class="visual-img"
+            />
+          </div>
+          <div class="feature-body">
+            <span class="caption-3 mono text-amber">02</span>
+            <h3 class="heading-6">Ordered rupee budgets</h3>
+            <p class="body-6 text-muted">
+              <strong>Sorted price traversal</strong> surfaces protein rich pulses and grains under your rupee cap.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="visual-box aspect-1-1 bg-rose">
+            <img
+              src="{{ url_for('static', filename='images/balanced_meal_3d.jpg') }}"
+              alt="3D render of balanced Indian meal bowl with spinach, lentils, and vegetables"
+              class="visual-img"
+            />
+          </div>
+          <div class="feature-body">
+            <span class="caption-3 mono text-rose">03</span>
+            <h3 class="heading-6">Zero repeat meal rotation</h3>
+            <p class="body-6 text-muted">
+              <strong>Seven day circular queue</strong> cycles finished dishes to the rear to keep nutrition varied and cut waste.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section id="how" class="section-container reveal-section">
+      <div class="how-card">
+        <div class="section-head">
+          <h2 class="heading-3">How NutriCart works</h2>
+          <p class="body-3 text-muted">
+            Three clear steps powered directly by Python data structures and SQLite persistence.
+          </p>
+        </div>
+
+        <div class="three-col">
+          <div>
+            <div class="caption-3 mono text-green">Step 01</div>
+            <h3 class="title-2">Search or cap your budget</h3>
+            <p class="body-6 text-muted">
+              Type any prefix into the Trie search bar or slide the Binary Search Tree budget filter from &#8377;20 to &#8377;500.
+            </p>
+          </div>
+          <div>
+            <div class="caption-3 mono text-amber">Step 02</div>
+            <h3 class="title-2">Build your cart stack</h3>
+            <p class="body-6 text-muted">
+              Add groceries onto the LIFO stack to track total protein grams and spend, or pop the top item with Undo.
+            </p>
+          </div>
+          <div>
+            <div class="caption-3 mono text-rose">Step 03</div>
+            <h3 class="title-2">Complete and rotate meals</h3>
+            <p class="body-6 text-muted">
+              Advance the circular meal queue after dinner so tomorrow always starts with a fresh, balanced Indian dish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="faq-container reveal-section">
+      <h2 class="heading-3 faq-title">Frequently asked questions</h2>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- 7. FINAL CTA -->
+    <section class="section-container reveal-section">
+      <div class="cta-card">
+        <h2 class="heading-3 cta-title">Start organizing your kitchen budget today</h2>
+        <p class="body-3 cta-sub text-muted">
+          Free local SQLite storage with zero external accounts required.
+        </p>
+        <a href="#workspace" class="btn-primary button-md">Open live planner</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="leaf-icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.92,116.2,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22-36.37,74.8-56.25,143.16-54.12C211.79,116.53,191.91,169.36,153.75,189.5Z" />
+        </svg>
+        <span class="title-4">NutriCart</span>
+        <span class="caption-2 text-muted">&middot; UN SDG 3 and SDG 12</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="privacy-btn" class="caption-2 legal-btn">Privacy policy</button>
+        <button type="button" id="terms-btn" class="caption-2 legal-btn">Terms</button>
+      </div>
+    </div>
+    <div id="legal-note" class="legal-note caption-2" hidden></div>
+  </footer>
+
+  <script>
+    const trieInput = document.getElementById("trie-input");
+    const trieResults = document.getElementById("trie-results");
+    const budgetSlider = document.getElementById("budget-slider");
+    const budgetValue = document.getElementById("budget-value");
+    const bstResults = document.getElementById("bst-results");
+    const mealList = document.getElementById("meal-list");
+    const rotateDayBtn = document.getElementById("rotate-day-btn");
+    const cartStackList = document.getElementById("cart-stack-list");
+    const undoCartBtn = document.getElementById("undo-cart-btn");
+    const headerCalories = document.getElementById("header-calories");
+    const headerProtein = document.getElementById("header-protein");
+    const headerCost = document.getElementById("header-cost");
+
+    const aisleColorMap = {
+      "Fresh Produce": "#15803D",
+      "Dairy & Fresh": "#0284C7",
+      "Millets & Flours": "#D97706",
+      "Pulses & Grains": "#D97706",
+      "Protein & Pantry": "#E11D48",
+      "Dry Fruits & Seeds": "#7C3AED",
+      "Oils & Spices": "#EA580C",
+    };
+
+    function createGroceryItem(item, metricText, btnClass) {
+      const li = document.createElement("li");
+      li.className = "item-row";
+
+      const color = aisleColorMap[item.aisle] || "#15803D";
+      const leftWrap = document.createElement("div");
+      leftWrap.className = "item-left-wrap";
+
+      const swatch = document.createElement("span");
+      swatch.className = "aisle-swatch";
+      swatch.style.backgroundColor = color;
+      swatch.setAttribute("aria-hidden", "true");
+
+      const left = document.createElement("div");
+      left.className = "item-info";
+      const name = document.createElement("div");
+      name.className = "body-5 item-name";
+      name.textContent = item.name;
+      const meta = document.createElement("div");
+      meta.className = "caption-5 text-muted";
+      const aisleSpan = document.createElement("span");
+      aisleSpan.style.color = color;
+      aisleSpan.textContent = item.aisle;
+      meta.append(aisleSpan, document.createTextNode(" \u00B7 " + metricText));
+      left.append(name, meta);
+      leftWrap.append(swatch, left);
+
+      const right = document.createElement("div");
+      right.className = "item-actions";
+      const price = document.createElement("span");
+      price.className = "body-5 mono";
+      price.textContent = "\u20B9" + Number(item.price).toFixed(0);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = btnClass + " button-xsm";
+      btn.textContent = "Add";
+      btn.addEventListener("click", () => pushToCart(item.id));
+      right.append(price, btn);
+
+      li.append(leftWrap, right);
+      return li;
+    }
+
+    function renderEmpty(container, title, subtitle) {
+      const box = document.createElement("div");
+      box.className = "empty-box";
+      const p1 = document.createElement("p");
+      p1.className = "body-5";
+      p1.textContent = title;
+      box.appendChild(p1);
+      if (subtitle) {
+        const p2 = document.createElement("p");
+        p2.className = "caption-2 text-muted";
+        p2.textContent = subtitle;
+        box.appendChild(p2);
+      }
+      container.replaceChildren(box);
+    }
+
+    async function loadTrieSearch(prefix) {
+      const res = await fetch("/api/search?q=" + encodeURIComponent(prefix));
+      const data = await res.json();
+      if (!data.items.length) {
+        renderEmpty(trieResults, "No staples match that prefix.", 'Try "pa" or clear the search input.');
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      data.items.forEach((item) => {
+        frag.appendChild(createGroceryItem(item, Number(item.protein_g).toFixed(0) + "g protein", "btn-add-green"));
+      });
+      trieResults.replaceChildren(frag);
+    }
+
+    async function loadBudgetItems(maxPrice) {
+      budgetValue.textContent = "Under \u20B9" + maxPrice;
+      const res = await fetch("/api/budget?max_price=" + encodeURIComponent(maxPrice));
+      const data = await res.json();
+      if (!data.items.length) {
+        renderEmpty(bstResults, "No items under \u20B9" + maxPrice + ".", "Move the slider right to expand results.");
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      data.items.forEach((item) => {
+        frag.appendChild(createGroceryItem(item, item.calories + " kcal", "btn-add-amber"));
+      });
+      bstResults.replaceChildren(frag);
+    }
+
+    function renderMeals(data) {
+      const frag = document.createDocumentFragment();
+      data.meals.forEach((meal) => {
+        const li = document.createElement("li");
+        li.className = meal.is_today ? "meal-row meal-today" : "meal-row";
+
+        const day = document.createElement("span");
+        day.className = "caption-3 meal-day";
+        day.textContent = meal.is_today ? "Today" : meal.day_label.replace(/^Today \(|\)$/g, "");
+
+        const title = document.createElement("span");
+        title.className = "body-5 meal-title";
+        title.textContent = meal.title;
+
+        const macro = document.createElement("span");
+        macro.className = "caption-4 mono text-green";
+        macro.textContent = Number(meal.protein_g).toFixed(0) + "g";
+
+        li.append(day, title, macro);
+        frag.appendChild(li);
+      });
+      mealList.replaceChildren(frag);
+    }
+
+    async function loadMeals() {
+      const res = await fetch("/api/meals");
+      renderMeals(await res.json());
+    }
+
+    async function rotateMealDay() {
+      const res = await fetch("/api/meals/rotate", { method: "POST" });
+      renderMeals(await res.json());
+    }
+
+    function renderCart(data) {
+      headerCalories.textContent = String(data.total_calories) + " kcal";
+      headerProtein.textContent = Number(data.total_protein).toFixed(1) + "g";
+      headerCost.textContent = "\u20B9" + Number(data.total_cost).toFixed(0);
+      undoCartBtn.disabled = data.item_count === 0;
+
+      if (!data.items.length) {
+        renderEmpty(cartStackList, "Your cart stack is empty", "Click Add on any fruit, vegetable, or staple to push it onto the stack.");
+        return;
+      }
+
+      const ul = document.createElement("ul");
+      ul.className = "item-list";
+      data.items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = item.is_top ? "item-row stack-top" : "item-row";
+
+        const left = document.createElement("div");
+        left.className = "stack-left";
+        if (item.is_top) {
+          const topBadge = document.createElement("span");
+          topBadge.className = "top-label mono";
+          topBadge.textContent = "TOP";
+          left.appendChild(topBadge);
+        }
+        const name = document.createElement("span");
+        name.className = "body-5 item-name";
+        name.textContent = item.name;
+        left.appendChild(name);
+
+        const price = document.createElement("span");
+        price.className = "body-5 mono";
+        price.textContent = "\u20B9" + Number(item.price).toFixed(0);
+
+        li.append(left, price);
+        ul.appendChild(li);
+      });
+      cartStackList.replaceChildren(ul);
+    }
+
+    async function loadCart() {
+      const res = await fetch("/api/cart");
+      renderCart(await res.json());
+    }
+
+    async function pushToCart(itemId) {
+      const res = await fetch("/api/cart/push", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ item_id: itemId }),
+      });
+      renderCart(await res.json());
+    }
+
+    async function popFromCart() {
+      const res = await fetch("/api/cart/pop", { method: "POST" });
+      renderCart(await res.json());
+    }
+
+    trieInput.addEventListener("input", (e) => loadTrieSearch(e.target.value));
+    budgetSlider.addEventListener("input", (e) => loadBudgetItems(e.target.value));
+    rotateDayBtn.addEventListener("click", rotateMealDay);
+    undoCartBtn.addEventListener("click", popFromCart);
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenuPanel = document.getElementById("mobile-menu-panel");
+    mobileMenuBtn.addEventListener("click", () => {
+      const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
+      mobileMenuBtn.classList.toggle("is-open", !expanded);
+      mobileMenuPanel.hidden = expanded;
+    });
+    document.querySelectorAll(".mobile-link, .mobile-cta").forEach((el) => {
+      el.addEventListener("click", () => {
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        mobileMenuBtn.classList.remove("is-open");
+        mobileMenuPanel.hidden = true;
+      });
+    });
+
+    // FAQ Accordion
+    const faqs = [
+      ["How does prefix search find Indian groceries so fast?", "Every item from the SQLite catalog is indexed character by character inside a Trie prefix tree on startup, so typing \"pa\" walks only two nodes to return Palak, Paneer, and Papaya."],
+      ["How does the budget slider guarantee sorted items?", "Groceries are stored in a Binary Search Tree ordered by rupee price. Moving the slider runs an in order traversal that prunes expensive branches and returns items from lowest to highest cost."],
+      ["Why use a circular queue for weekly meal planning?", "A fixed seven slot circular queue ensures today's completed dish moves directly to the rear of the schedule, preventing repeated meals on back to back days and reducing food waste."],
+      ["How does the undo button work in the shopping cart?", "The cart uses a Last In, First Out stack. Adding an item pushes it to the top, and clicking Undo pops the top entry while recalculating total spend and protein."],
+      ["How does NutriCart support UN SDG 3 and SDG 12?", "It promotes Good Health and Well being (SDG 3) by surfacing protein and calorie metrics on staples, and Responsible Consumption (SDG 12) through structured budget planning and rotating zero waste meal schedules."],
+      ["Can I run this locally with Python and SQLite?", "Yes. The project ships with a lightweight Flask server, a built in sqlite3 database seeded on first launch, and pure HTML and CSS templates."]
+    ];
+    const faqList = document.getElementById("faq-list");
+    faqs.forEach(([q, a], idx) => {
+      const wrap = document.createElement("div");
+      wrap.className = "faq-item";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "faq-btn";
+      btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+      const qSpan = document.createElement("span");
+      qSpan.className = "title-3";
+      qSpan.textContent = q;
+      const caret = document.createElement("span");
+      caret.className = "faq-caret";
+      caret.textContent = idx === 0 ? "\u2212" : "+";
+      btn.append(qSpan, caret);
+      const ans = document.createElement("div");
+      ans.className = "faq-answer body-6 text-muted";
+      ans.textContent = a;
+      ans.hidden = idx !== 0;
+      btn.addEventListener("click", () => {
+        const isOpen = !ans.hidden;
+        ans.hidden = isOpen;
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        caret.textContent = isOpen ? "+" : "\u2212";
+      });
+      wrap.append(btn, ans);
+      faqList.appendChild(wrap);
+    });
+
+    // Legal footer drawer
+    const legalNote = document.getElementById("legal-note");
+    let currentLegal = null;
+    document.getElementById("privacy-btn").addEventListener("click", () => {
+      currentLegal = currentLegal === "privacy" ? null : "privacy";
+      legalNote.hidden = !currentLegal;
+      if (currentLegal) legalNote.textContent = "NutriCart stores grocery and meal records strictly in your local SQLite database with zero third party tracking.";
+    });
+    document.getElementById("terms-btn").addEventListener("click", () => {
+      currentLegal = currentLegal === "terms" ? null : "terms";
+      legalNote.hidden = !currentLegal;
+      if (currentLegal) legalNote.textContent = "NutriCart is provided as an educational nutrition and grocery budgeting planner aligned with UN SDG 3 and SDG 12.";
+    });
+
+    // Scroll reveals via IntersectionObserver
+    const revealEls = document.querySelectorAll(".reveal-section");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => obs.observe(el));
+    }
+
+    // Word by word tagline reveal
+    function splitWords(el) {
+      const words = el.textContent.trim().split(" ");
+      el.textContent = "";
+      return words.map((w) => {
+        const span = document.createElement("span");
+        span.className = "tagline-word";
+        span.textContent = w + " ";
+        el.appendChild(span);
+        return span;
+      });
+    }
+    const wordSpans = [
+      ...splitWords(document.getElementById("tagline-line-1")),
+      ...splitWords(document.getElementById("tagline-line-2")),
+    ];
+    const taglineEl = document.getElementById("tagline-container");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      wordSpans.forEach((s) => s.classList.add("is-active"));
+    } else {
+      let raf = 0;
+      const updateTagline = () => {
+        const rect = taglineEl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.5)));
+        const count = Math.round(progress * wordSpans.length);
+        wordSpans.forEach((s, idx) => s.classList.toggle("is-active", idx < count));
+      };
+      updateTagline();
+      window.addEventListener("scroll", () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(updateTagline);
+      }, { passive: true });
+    }
+
+    loadTrieSearch("");
+    loadBudgetItems(budgetSlider.value);
+    loadMeals();
+    loadCart();
+  </script>
+</body>
+</html>

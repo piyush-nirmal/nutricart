@@ -1,0 +1,6 @@
+{
+  "name": "NutriCart",
+  "description": "Smart Grocery & Meal-Prep Optimizer aligned with UN SDG 3 (Good Health and Well-being) and UN SDG 12 (Responsible Consumption and Production).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
